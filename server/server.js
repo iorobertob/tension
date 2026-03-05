@@ -38,9 +38,8 @@ app.post("/tension/server/upload-audio", upload.fields([{ name: "pilotFile" }, {
 
 // Save user results
 app.post("/tension/server/save-results", (req, res) => {
-    const { questionnaireAnswers, mainTensionData, secondaryTensionData } = req.body;
-
-    if (!Array.isArray(questionnaireAnswers) || !Array.isArray(mainTensionData) || !Array.isArray(secondaryTensionData)) {
+    const { questionnaireAnswers, mainTensionData } = req.body;
+    if (!Array.isArray(questionnaireAnswers) || !Array.isArray(mainTensionData) ) {
         console.error("Invalid or missing data in request body");
         return res.status(400).send("Invalid or missing data in request body");
     }
@@ -52,7 +51,6 @@ app.post("/tension/server/save-results", (req, res) => {
     });
 
     participantData.mainTensionData      = mainTensionData      || [];
-    participantData.secondaryTensionData = secondaryTensionData || [];
     participantData.timestamp = new Date().toISOString();
 
     let results = [];
