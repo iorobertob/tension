@@ -51,19 +51,19 @@
     <h4>Aprašymas</h4>
 <p>Sveiki,</p>
 <p>
-  esu Aušrinė Butvydaitė, muzikos tyrimų bakalauro ketvirto kurso studentė Lietuvos muzikos ir teatro akademijoje. Šiuo metu rašau kursinį darbą „Harmoninės įtampos fenomenas: sąvokos kontūrai skirtinguose teoriniuose modeliuose“ ir atlieku akustinį eksperimentą. Jo tikslas – išsiaiškinti kaip klausytojai suvokia harmoninę įtampą pateiktoje muzikinio kūrinio ištraukoje, kuri yra originaliu pavidalu (muzikinės ištraukos trukmė  apie 1 min.). Prieš tai bus pateiktas bandomasis testas. 
+  esu Aušrinė Butvydaitė, muzikos tyrimų bakalauro ketvirto kurso studentė Lietuvos muzikos ir teatro akademijoje. Šiuo metu rašau kursinį darbą „Harmoninės įtampos fenomenas“ ir atlieku akustinį eksperimentą. Jo tikslas – išsiaiškinti kaip klausytojai suvokia harmoninę įtampą pateiktoje muzikinio kūrinio ištraukoje, kuri yra originaliu pavidalu (muzikinės ištraukos trukmė apie 1min.). Prieš tai bus pateiktas bandomasis testas. 
 </p>
 <p>
   Harmoninės įtampos terminas reiškia, jog akordai, kurie skamba maloniai ir darniai, turi mažą harmoninę įtampą. Akordai, kurie skamba nemaloniai, šiurkščiai ar nedarniai, turi didelę harmoninę įtampą. 
 </p>
 <p>
-  Pradžioje Jums bus pateiktas klausimynas su 11 uždarų klausimų (klausimyno pildymo laikas maždaug 2–3 min.). Po šio klausimyno Jūs būsite perkelta/s į bandomąjį akustinį eksperimentą.  
+  Pradžioje Jums bus pateiktas klausimynas su 11 uždarų klausimų (klausimyno pildymo laikas maždaug 2–3 min.). Po šio klausimyno Jūs būsite perkelta/s į bandomąjį akustinį eksperimentą. 
 </p>
 <p>
   Jūsų duomenys yra anoniminiai ir viešai neskelbiami. Jūsų dalyvavimas yra vertingas ir padės tobulinti mokslinio tyrimo rezultatus. 
 </p>
 
-<h4>Instrukcija virtualiam akustiniam eksperimentui</h4>
+<h4>Instrukcija virtualiam akustiniam eksperimentui (Instruction for virtual acoustic experiment)</h4>
 <p>
   Pradžioje Jums bus pateiktas bandomasis testas. Jame galite išbandyti kaip veikia pats akustinis eksperimentas.
 </p>
@@ -71,17 +71,13 @@
   Atsidarę langą matysite muzikinio kūrinio ištrauką, kurią galite paleisti, reguliuoti jos garsumą. Apačioje matysite liniją su mėlynu apskritimu. Skambant muzikai, slinkite mėlyną apskritimą ant linijos į kairę arba į dešinę pusę. Kairė pusė reiškia „mažiausia įtampa“, o dešinė pusė – „didžiausia įtampa“. Jūsų tikslas – realiu laiku reaguoti į skambančią muziką ir slankioti mėlyną apskritimą pagal juntamą harmoninę įtampą. Bandomojo testo metu jums bus pateiktos 3 akordų sekos skirtingose tonacijose su baltojo triukšmo intarpais. 
 </p>
 <p>
-Kai baigsite bandomąjį testą, galėsite pereiti į antrąjį langą, kuriame bus virtualiam akustiniam eksperimentui skirtas kūrinys originaliu pavidalu (jo trukmė apie 1 min.). 
+  Kai baigsite bandomąjį testą, galėsite pereiti į antrąjį langą, kuriame bus virtualiam akustiniam eksperimentui skirtas kūrinys originaliu pavidalu (jo trukmė apie 1 min.).
 </p>
 <p>
-Pereinant į kitą langą, tas pats kūrinys bus pateiktas harmoniškai redukuotu pavidalu (aiškiai
-girdėsis akordai).
+  Baigę visas užduotis spauskite „Finish“, kad išsisaugotų Jūsų atsakymai ir įtampos vertinimai. Jei kiltų klausimų, rašykite: ausrine.butvydaite@stud.lmta.lt
 </p>
 <p>
-Baigę visas užduotis spauskite „Finish“, kad išsisaugotų Jūsų atsakymai ir įtampos vertinimai. Jei kiltų klausimų, rašykite:  ausrine.butvydaite@stud.lmta.lt
-</p>
-<p>
-Ačiū už Jūsų laiką!
+  Ačiū už Jūsų laiką!
 </p>
 
 <div class="button-group">
@@ -302,10 +298,18 @@ Ačiū už Jūsų laiką!
       <button type="submit" class="btn btn-danger">Įkelti naujus garso failus</button>
     </form>
 
+    <hr>
+    <h4>Ištrinti rezultatus</h4>
+    <button id="deleteResultsButton" class="btn btn-danger mt-2">Ištrinti visus rezultatus</button>
+
 
 </div>
 
 <script>
+const SERVER_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+    ? "http://localhost:4000"
+    : "https://misc.lmta.lt";
+
 let mainTensionData = [];
 let mainInterval    = null;
 
@@ -455,7 +459,7 @@ $("#viewResultsProtected").click(() => {
         $("#resultsPage").removeClass("hidden");
 
         $.ajax({
-            url: "https://misc.lmta.lt/tension/server/get-results",
+            url: "" + SERVER_BASE + "/tension/server/get-results",
             type: "GET",
             cache: false,
             headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
@@ -528,7 +532,7 @@ $("#downloadCSVWindows").click(() => {
 // Mac CSV: UTF-8 BOM + Comma
 $("#downloadCSVMac").click(() => {
     $.ajax({
-        url: "https://misc.lmta.lt/tension/server/get-results",
+        url: "" + SERVER_BASE + "/tension/server/get-results",
         type: "GET",
         cache: false,
         headers: { "Cache-Control": "no-cache, no-store, must-revalidate" },
@@ -591,7 +595,7 @@ $("#audioUploadForm").submit(function(event) {
   }
 
   $.ajax({
-    url: "https://misc.lmta.lt/tension/server/upload-audio", // <--upload endpoint
+    url: "" + SERVER_BASE + "/tension/server/upload-audio", // <--upload endpoint
     type: "POST",
     data: formData,
     processData: false,
@@ -604,6 +608,22 @@ $("#audioUploadForm").submit(function(event) {
       alert("Klaida įkeliant failus. Bandykite dar kartą.");
     }
   });
+});
+
+$("#deleteResultsButton").click(() => {
+    if (!confirm("Ar tikrai norite ištrinti visus rezultatus? Šio veiksmo negalima atšaukti.")) return;
+    $.ajax({
+        url: "" + SERVER_BASE + "/tension/server/delete-results",
+        type: "DELETE",
+        success: function () {
+            alert("Visi rezultatai sėkmingai ištrinti.");
+            $('#resultsTable').DataTable({ destroy: true }).clear().draw();
+        },
+        error: function (err) {
+            console.error("Klaida trinant rezultatus:", err);
+            alert("Klaida trinant rezultatus. Bandykite dar kartą.");
+        }
+    });
 });
 
 

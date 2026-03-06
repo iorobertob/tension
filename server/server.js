@@ -89,6 +89,17 @@ app.get("/tension/server/get-results", (req, res) => {
     res.json(latestResults);
 });
 
+// Clear all results
+app.delete("/tension/server/delete-results", (req, res) => {
+    try {
+        fs.writeFileSync(RESULTS_FILE, "[]", "utf8");
+        res.sendStatus(200);
+    } catch (err) {
+        console.error("Error clearing results:", err);
+        res.status(500).send("Klaida trinant rezultatus.");
+    }
+});
+
 // Start server
 const PORT = 4000;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
